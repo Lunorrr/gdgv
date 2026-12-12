@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --lux-bg: #050506;
+    --lux-surface: #0b0c0f;
+    --lux-surface-hover: #13151b;
+    --lux-accent: #ede6da;
+    --lux-accent-fg: #050506;
+    --lux-accent-soft: rgba(237, 230, 218, 0.11);
+    --lux-glow: rgba(237, 230, 218, 0.16);
+    --lux-border: rgba(255, 255, 255, 0.085);
+    --lux-border-strong: rgba(237, 230, 218, 0.28);
+    --lux-text: #f5f3ef;
+    --lux-muted: #84858d;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--lux-bg);
+    color: var(--lux-text);
+    font-family: var(--font-sans);
+    letter-spacing: -0.004em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Machined anodized obsidian surface with studio overhead key light and subtle architectural vignette */
+.lux-ambient-canvas {
+  position: relative;
+  background-color: var(--lux-bg);
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% -4%, color-mix(in srgb, var(--lux-accent) 7%, transparent), transparent 72%),
+    radial-gradient(circle at 50% 105%, rgba(255, 255, 255, 0.022), transparent 55%);
+}
+
+.lux-ambient-canvas::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lux-header-glass {
+  background-color: color-mix(in srgb, var(--lux-bg) 82%, transparent);
+  border-bottom: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 12px 32px -20px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.lux-surface,
+.lux-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lux-surface) 98%, #ffffff 2%) 0%,
+    var(--lux-surface) 100%
+  );
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    0 22px 54px -26px rgba(0, 0, 0, 0.92);
+}
+
+.lux-surface-interactive {
+  position: relative;
+  background-color: var(--lux-surface);
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 26px -18px rgba(0, 0, 0, 0.78);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-surface-interactive:hover,
+.lux-surface-interactive:focus-within {
+  background-color: var(--lux-surface-hover);
+  border-color: var(--lux-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 40px -20px rgba(0, 0, 0, 0.92),
+    0 0 0 1px color-mix(in srgb, var(--lux-accent) 12%, transparent);
+  transform: translateY(-1.5px);
+}
+
+.lux-btn-primary {
+  background-color: var(--lux-accent);
+  color: var(--lux-accent-fg);
+  border: 1px solid var(--lux-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 18px -10px var(--lux-glow);
+  transition:
+    opacity 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-primary:hover {
+  opacity: 0.92;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 24px -8px var(--lux-glow);
+}
+
+.lux-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.lux-btn-ghost {
+  background-color: color-mix(in srgb, var(--lux-surface) 92%, transparent);
+  color: #e4e2dd;
+  border: 1px solid var(--lux-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-ghost:hover {
+  background-color: var(--lux-surface-hover);
+  border-color: var(--lux-border-strong);
+  color: #ffffff;
+}
+
+.lux-accent-text {
+  color: var(--lux-accent);
+}
+
+.lux-accent-border {
+  border-color: var(--lux-border-strong);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes luxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lux-enter {
+  animation: luxFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lux-hero-title {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f4ed 52%, color-mix(in srgb, var(--lux-accent) 62%, #7c7972) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
+}
+
+/* Machined double-bevel studio command bar */
+.lux-search-glow {
+  background-color: color-mix(in srgb, var(--lux-surface) 94%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.125);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    0 26px 60px -20px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(22px) saturate(130%);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-search-glow:focus-within,
+.lux-search-glow:hover {
+  background-color: var(--lux-surface-hover);
+  border-color: var(--lux-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 28px 66px -18px rgba(0, 0, 0, 0.96),
+    0 0 0 1px color-mix(in srgb, var(--lux-accent) 22%, transparent),
+    0 0 42px -18px var(--lux-glow);
+}
+
+.lux-command-dropdown {
+  background-color: color-mix(in srgb, var(--lux-surface) 97%, #000000);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 68px -16px rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(24px);
+}
+
+.lux-globe-stage {
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+}
+
+.lux-globe-track {
+  transform-style: preserve-3d;
+}
+
+.lux-poster-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition:
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-poster-card:hover {
+  box-shadow:
+    0 32px 68px -16px rgba(0, 0, 0, 0.98),
+    0 0 0 1px var(--lux-border-strong),
+    0 0 36px -14px var(--lux-glow);
+}
+
+/* Custom sleek scrub / volume slider */
+input[type='range'].lux-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--lux-accent);
+  border: 2px solid #090a0d;
+  box-shadow: 0 0 10px var(--lux-glow);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-enter,
+  .lux-surface-interactive,
+  .lux-search-glow,
+  .lux-btn-primary,
+  .lux-btn-ghost,
+  .lux-poster-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

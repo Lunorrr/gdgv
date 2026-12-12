@@ -1,0 +1,6 @@
+{
+  "name": "Lux Unblocker",
+  "description": "Lux Unblocker v5.2 — Minimalist obsidian web portal, raw-HTML game launcher, multi-relay proxy browser, and live community chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
